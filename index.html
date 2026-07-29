@@ -74,17 +74,47 @@
 
   <!-- PWA Install Prompt Enhancement -->
   <script>
-    // Track PWA install events
-    let deferredPrompt;
+    // The browser fires beforeinstallprompt once and only once, usually before
+    // Flutter has booted. Capture it here and expose it on window so the Dart
+    // side (lib/services/pwa_interop_web.dart) can query and trigger it later.
+    let deferredPrompt = null;
+    window.__pwaCanInstall = false;
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      console.log('PWA install prompt available');
+      window.__pwaCanInstall = true;
+      // Dart may already be listening; if it is not, it reads the flag above.
+      window.dispatchEvent(new Event('pwa-can-install'));
     });
 
+    // Returns 'accepted' | 'dismissed' | 'unavailable'.
+    window.__pwaPromptInstall = async function () {
+      if (!deferredPrompt) return 'unavailable';
+      deferredPrompt.prompt();
+      let outcome = 'dismissed';
+      try {
+        const choice = await deferredPrompt.userChoice;
+        outcome = choice && choice.outcome ? choice.outcome : 'dismissed';
+      } catch (e) {
+        outcome = 'dismissed';
+      }
+      // The event cannot be reused once prompted.
+      deferredPrompt = null;
+      window.__pwaCanInstall = false;
+      return outcome;
+    };
+
+    window.__pwaIsStandalone = function () {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+             window.matchMedia('(display-mode: window-controls-overlay)').matches ||
+             window.navigator.standalone === true;
+    };
+
     window.addEventListener('appinstalled', (evt) => {
-      console.log('PWA was installed');
+      deferredPrompt = null;
+      window.__pwaCanInstall = false;
+      window.dispatchEvent(new Event('pwa-installed'));
       if (typeof gtag !== 'undefined') {
         gtag('event', 'pwa_installed', {
           'event_category': 'PWA',
