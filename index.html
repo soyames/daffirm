@@ -36,14 +36,29 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icons/Icon-512.png">
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <!-- Open Graph / Social Media -->
+  <!-- Open Graph / Social Media.
+       Every URL here must be absolute: crawlers do not resolve relative paths,
+       so the old "icons/Icon-512.png" meant shared links showed no image at
+       all. og-image.png is 1200x630 (regenerate with tool/generate_og_image.py);
+       a 512x512 square gets cropped badly in a summary_large_image card. -->
+  <link rel="canonical" href="https://daffirm.soyames.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Daily Affirmations">
-  <meta property="og:description" content="Start your day with positivity. Get beautiful affirmations and inspiring images.">
-  <meta property="og:image" content="icons/Icon-512.png">
+  <meta property="og:site_name" content="Daily Affirmations">
+  <meta property="og:url" content="https://daffirm.soyames.com/">
+  <meta property="og:title" content="Daily Affirmations - start your day with positivity">
+  <meta property="og:description" content="A beautiful affirmation over an inspiring photo, every day. Free, works offline, and translated into six languages.">
+  <meta property="og:image" content="https://daffirm.soyames.com/og-image.png">
+  <meta property="og:image:secure_url" content="https://daffirm.soyames.com/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Daily Affirmations - start your day with positivity">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Daily Affirmations">
-  <meta name="twitter:description" content="Start your day with positivity. Get beautiful affirmations and inspiring images.">
+  <meta name="twitter:title" content="Daily Affirmations - start your day with positivity">
+  <meta name="twitter:description" content="A beautiful affirmation over an inspiring photo, every day. Free, works offline, and translated into six languages.">
+  <meta name="twitter:image" content="https://daffirm.soyames.com/og-image.png">
+  <meta name="twitter:image:alt" content="Daily Affirmations - start your day with positivity">
 
   <title>Daily Affirmations</title>
   <link rel="manifest" href="manifest.json">
